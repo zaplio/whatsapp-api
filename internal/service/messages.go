@@ -4,14 +4,21 @@ import (
 	"context"
 	"whatsapp-api/internal/repository"
 	"whatsapp-api/model"
-	proto "whatsapp-api/model/pb"
+	proto "zaplio/shared/proto/pb"
 	"whatsapp-api/util"
 )
 
+func strVal(s *string) string {
+	if s == nil {
+		return ""
+	}
+	return *s
+}
+
 func (s *service) PushMessage(ctx context.Context, msg *model.MessageRequest) (*model.MessageResponse, error) {
 
-	if msg.DeviceID == "" {
-		return nil, ErrDeviceIDEmpty
+	if msg.AccountID == "" {
+		return nil, ErrAccountIDEmpty
 	}
 	if msg.To == "" {
 		return nil, ErrToEmpty
@@ -85,7 +92,7 @@ func (s *service) PushMessage(ctx context.Context, msg *model.MessageRequest) (*
 		}
 	}
 
-	device, err := s.repo.FindDeviceByID(ctx, msg.DeviceID)
+	device, err := s.repo.FindByAccountID(ctx, msg.AccountID)
 	if err != nil {
 		if err == repository.ErrDeviceNotFound {
 			return nil, ErrDeviceNotFound
@@ -94,7 +101,7 @@ func (s *service) PushMessage(ctx context.Context, msg *model.MessageRequest) (*
 	}
 
 	message, err := s.grpc.SendMessage(ctx, &proto.MessagePayload{
-		SenderJid: device.SenderJID,
+		SenderJid: strVal(device.SenderJID),
 		To:        util.EnsureWhatsAppJID(msg.To),
 		Type:      msg.Type,
 		Text:      msg.Text,
@@ -118,11 +125,11 @@ func (s *service) PushMessage(ctx context.Context, msg *model.MessageRequest) (*
 func (s *service) GetContacts(ctx context.Context, deviceID string) (*model.Contacts, error) {
 
 	if deviceID == "" {
-		return nil, ErrDeviceIDEmpty
+		return nil, ErrAccountIDEmpty
 	}
 
 	// Cek device terlebih dahulu
-	device, err := s.repo.FindDeviceByID(ctx, deviceID)
+	device, err := s.repo.FindByAccountID(ctx, deviceID)
 	if err != nil {
 		if err == repository.ErrDeviceNotFound {
 			return nil, ErrDeviceNotFound
@@ -131,7 +138,7 @@ func (s *service) GetContacts(ctx context.Context, deviceID string) (*model.Cont
 	}
 
 	contacts, err := s.grpc.GetClientContact(ctx, &proto.ClientdataRequest{
-		SenderJid: device.SenderJID,
+		SenderJid: strVal(device.SenderJID),
 	})
 	if err != nil {
 		return nil, err
@@ -148,9 +155,9 @@ func (s *service) GetContacts(ctx context.Context, deviceID string) (*model.Cont
 	}
 
 	return &model.Contacts{
-		DeviceId:      device.DeviceID,
-		DeviceAlias:   device.DeviceAlias,
-		DeviceName:    device.DeviceName,
+		AccountId:     device.AccountID,
+		AccountAlias:  strVal(device.AccountAlias),
+		AccountName:   device.AccountName,
 		ConnectStatus: device.ConnectStatus,
 		Contacts:      contactList,
 	}, nil
@@ -159,11 +166,11 @@ func (s *service) GetContacts(ctx context.Context, deviceID string) (*model.Cont
 func (s *service) GetGroups(ctx context.Context, deviceID string) (*model.Groups, error) {
 
 	if deviceID == "" {
-		return nil, ErrDeviceIDEmpty
+		return nil, ErrAccountIDEmpty
 	}
 
 	// Cek device terlebih dahulu
-	device, err := s.repo.FindDeviceByID(ctx, deviceID)
+	device, err := s.repo.FindByAccountID(ctx, deviceID)
 	if err != nil {
 		if err == repository.ErrDeviceNotFound {
 			return nil, ErrDeviceNotFound
@@ -172,7 +179,7 @@ func (s *service) GetGroups(ctx context.Context, deviceID string) (*model.Groups
 	}
 
 	groups, err := s.grpc.GetClientGroup(ctx, &proto.ClientdataRequest{
-		SenderJid: device.SenderJID,
+		SenderJid: strVal(device.SenderJID),
 	})
 	if err != nil {
 		return nil, err
@@ -188,9 +195,9 @@ func (s *service) GetGroups(ctx context.Context, deviceID string) (*model.Groups
 	}
 
 	return &model.Groups{
-		DeviceId:    device.DeviceID,
-		DeviceAlias: device.DeviceAlias,
-		DeviceName:  device.DeviceName,
-		Groups:      groupList,
+		AccountId:    device.AccountID,
+		AccountAlias: strVal(device.AccountAlias),
+		AccountName:  device.AccountName,
+		Groups:       groupList,
 	}, nil
 }

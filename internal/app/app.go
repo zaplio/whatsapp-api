@@ -13,8 +13,8 @@ import (
 	"whatsapp-api/internal/provider"
 	"whatsapp-api/internal/repository"
 	"whatsapp-api/internal/service"
-	"whatsapp-api/model/constant"
 	"whatsapp-api/util"
+	"zaplio/shared/constant"
 
 	"google.golang.org/grpc/connectivity"
 )

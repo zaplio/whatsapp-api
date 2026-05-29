@@ -3,7 +3,7 @@ package handler
 import (
 	"context"
 	"whatsapp-api/internal/provider"
-	proto "whatsapp-api/model/pb"
+	proto "zaplio/shared/proto/pb"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"

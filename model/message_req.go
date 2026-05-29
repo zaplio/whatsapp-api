@@ -1,12 +1,12 @@
 package model
 
 import (
-	proto "whatsapp-api/model/pb"
+	proto "zaplio/shared/proto/pb"
 )
 
 // MessageRequest represents the request payload for sending a message.
 type MessageRequest struct {
-	DeviceID string          `json:"device"`
+	AccountID string          `json:"account_id"`
 	To       string          `json:"to"`
 	Type     string          `json:"type"`
 	Text     string          `json:"text,omitempty"`
