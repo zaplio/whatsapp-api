@@ -19,7 +19,7 @@ func (e *ServiceError) Error() string {
 var (
 	ErrDeviceNotFound = &ServiceError{Type: OtherError, Message: "Device not found"}
 
-	ErrDeviceIDEmpty = &ServiceError{Type: ValidationError, Message: "Device ID cannot be empty"}
+	ErrAccountIDEmpty = &ServiceError{Type: ValidationError, Message: "Account ID cannot be empty"}
 	ErrToEmpty       = &ServiceError{Type: ValidationError, Message: "To cannot be empty"}
 	ErrTypeEmpty     = &ServiceError{Type: ValidationError, Message: "Type cannot be empty"}
 	// Image

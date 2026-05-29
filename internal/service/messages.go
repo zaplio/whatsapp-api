@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"whatsapp-api/internal/provider"
 	"whatsapp-api/internal/repository"
 	"whatsapp-api/model"
 	proto "zaplio/shared/proto/pb"
@@ -92,6 +93,8 @@ func (s *service) PushMessage(ctx context.Context, msg *model.MessageRequest) (*
 		}
 	}
 
+	s.logger.Infofctx(provider.AppLog, ctx, "PushMessage service: account_id=%s, to=%s, type=%s", msg.AccountID, msg.To, msg.Type)
+
 	device, err := s.repo.FindByAccountID(ctx, msg.AccountID)
 	if err != nil {
 		if err == repository.ErrDeviceNotFound {
@@ -127,6 +130,8 @@ func (s *service) GetContacts(ctx context.Context, deviceID string) (*model.Cont
 	if deviceID == "" {
 		return nil, ErrAccountIDEmpty
 	}
+
+	s.logger.Infofctx(provider.AppLog, ctx, "GetContacts service: device_id=%s", deviceID)
 
 	// Cek device terlebih dahulu
 	device, err := s.repo.FindByAccountID(ctx, deviceID)
@@ -168,6 +173,8 @@ func (s *service) GetGroups(ctx context.Context, deviceID string) (*model.Groups
 	if deviceID == "" {
 		return nil, ErrAccountIDEmpty
 	}
+
+	s.logger.Infofctx(provider.AppLog, ctx, "GetGroups service: device_id=%s", deviceID)
 
 	// Cek device terlebih dahulu
 	device, err := s.repo.FindByAccountID(ctx, deviceID)

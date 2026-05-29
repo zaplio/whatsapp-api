@@ -67,7 +67,7 @@ func Run(cfg *util.Config) {
 
 				switch state {
 				case connectivity.Ready:
-					logger.Debugfctx(provider.AppLog, ctx, "gRPC connection is ready")
+					logger.Infofctx(provider.AppLog, ctx, "gRPC connection is ready")
 				case connectivity.Connecting:
 					logger.Infofctx(provider.AppLog, ctx, "gRPC connection is connecting...")
 				case connectivity.TransientFailure:

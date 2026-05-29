@@ -7,9 +7,9 @@ type Contact struct {
 }
 
 type Contacts struct {
-	DeviceId      string    `json:"device_id"`
-	DeviceName    string    `json:"device_name"`
-	DeviceAlias   string    `json:"device_alias"`
+	AccountId     string    `json:"account_id"`
+	AccountName   string    `json:"account_name"`
+	AccountAlias  string    `json:"account_alias"`
 	ConnectStatus string    `json:"connect_status"`
 	Contacts      []Contact `json:"contacts"`
 }

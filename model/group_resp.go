@@ -7,8 +7,8 @@ type Group struct {
 }
 
 type Groups struct {
-	DeviceId    string  `json:"device_id"`
-	DeviceName  string  `json:"device_name"`
-	DeviceAlias string  `json:"device_alias"`
-	Groups      []Group `json:"groups"`
+	AccountId    string  `json:"account_id"`
+	AccountName  string  `json:"account_name"`
+	AccountAlias string  `json:"account_alias"`
+	Groups       []Group `json:"groups"`
 }

@@ -3,46 +3,59 @@ package repository
 import (
 	"context"
 	"fmt"
+	"whatsapp-api/internal/provider"
 	entity "whatsapp-api/model/entity"
 
 	"github.com/jackc/pgx/v5"
 )
 
-// SaveEvent saves an inbound event to the database
-
 const (
-	findDeviceByIDQuery = `
-		SELECT device_id, device_name, sender_jid, initiated_at, connected_at, device_alias, connect_status, created_at, created_by, updated_at, deleted_at
-		FROM devices
-		WHERE device_id = @device_id`
+	findByAccountIDQuery = `
+		SELECT account_id, user_id, account_name, account_alias, phone_number, sender_jid, session_data, connect_status, is_active, initiated_at, connected_at, disconnected_at, created_at, created_by, updated_at, deleted_at
+		FROM whatsapp_accounts
+		WHERE account_id = @account_id`
 )
 
-// SaveInboundEvent saves an inbound event to the inbound table
-func (r *repo) FindDeviceByID(ctx context.Context, id string) (*entity.Device, error) {
+func (r *repo) FindByAccountID(ctx context.Context, id string) (*entity.Account, error) {
 	params := pgx.NamedArgs{
-		"device_id": id,
+		"account_id": id,
 	}
 
-	var device entity.Device
-	if err := r.conn.QueryRow(ctx, findDeviceByIDQuery, params).Scan(
-		&device.DeviceID,
-		&device.DeviceName,
-		&device.SenderJID,
-		&device.InitiatedAt,
-		&device.ConnectedAt,
-		&device.DeviceAlias,
-		&device.ConnectStatus,
-		&device.CreatedAt,
-		&device.CreatedBy,
-		&device.UpdatedAt,
-		&device.DeletedAt,
+	r.logger.Infofctx(provider.AppLog, ctx, "DB query FindByAccountID: account_id=%s", id)
+
+	var account entity.Account
+	if err := r.pool.QueryRow(ctx, findByAccountIDQuery, params).Scan(
+		&account.AccountID,
+		&account.UserID,
+		&account.AccountName,
+		&account.AccountAlias,
+		&account.PhoneNumber,
+		&account.SenderJID,
+		&account.SessionData,
+		&account.ConnectStatus,
+		&account.IsActive,
+		&account.InitiatedAt,
+		&account.ConnectedAt,
+		&account.DisconnectedAt,
+		&account.CreatedAt,
+		&account.CreatedBy,
+		&account.UpdatedAt,
+		&account.DeletedAt,
 	); err != nil {
 		if pgx.ErrNoRows == err {
+			r.logger.Infofctx(provider.AppLog, ctx, "DB query FindByAccountID: account_id=%s not found", id)
 			return nil, ErrDeviceNotFound
 		}
-		err := fmt.Errorf("failed to scan device: %w", err)
+		r.logger.Errorfctx(provider.AppLog, ctx, false, "DB query FindByAccountID error: account_id=%s, err=%v", id, err)
+		err := fmt.Errorf("failed to scan account: %w", err)
 		return nil, err
 	}
 
-	return &device, nil
+	r.logger.Infofctx(provider.AppLog, ctx, "DB query FindByAccountID success: account_id=%s, sender_jid=%s", account.AccountID, func() string {
+		if account.SenderJID != nil {
+			return *account.SenderJID
+		}
+		return ""
+	}())
+	return &account, nil
 }

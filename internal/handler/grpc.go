@@ -70,8 +70,13 @@ func (a *App) GetAllDevices(ctx context.Context) (*proto.DeviceListResponse, err
 		return nil, ErrGRPCClientNotConnected
 	}
 
+	a.log.Infofctx(provider.AppLog, ctx, "gRPC client GetAllDevice request")
 	response, err := a.grpcClient.GetAllDevice(ctx, &emptypb.Empty{})
-	return response, err
+	if err != nil {
+		return nil, err
+	}
+	a.log.Infofctx(provider.AppLog, ctx, "gRPC client GetAllDevice response: %d devices", len(response.GetDevices()))
+	return response, nil
 }
 
 // Example method to get client contacts
@@ -80,8 +85,13 @@ func (a *App) GetClientContact(ctx context.Context, req *proto.ClientdataRequest
 		return nil, ErrGRPCClientNotConnected
 	}
 
+	a.log.Infofctx(provider.AppLog, ctx, "gRPC client GetClientContact request: senderJid=%s", req.SenderJid)
 	response, err := a.grpcClient.GetClientContact(ctx, req)
-	return response, err
+	if err != nil {
+		return nil, err
+	}
+	a.log.Infofctx(provider.AppLog, ctx, "gRPC client GetClientContact response: %d contacts", len(response.GetContacts()))
+	return response, nil
 }
 
 func (a *App) GetClientGroup(ctx context.Context, req *proto.ClientdataRequest) (*proto.GroupListResponse, error) {
@@ -89,8 +99,13 @@ func (a *App) GetClientGroup(ctx context.Context, req *proto.ClientdataRequest) 
 		return nil, ErrGRPCClientNotConnected
 	}
 
+	a.log.Infofctx(provider.AppLog, ctx, "gRPC client GetClientGroup request: senderJid=%s", req.SenderJid)
 	response, err := a.grpcClient.GetClientGroup(ctx, req)
-	return response, err
+	if err != nil {
+		return nil, err
+	}
+	a.log.Infofctx(provider.AppLog, ctx, "gRPC client GetClientGroup response: %d groups", len(response.GetGroups()))
+	return response, nil
 }
 
 // Example method to send message
@@ -99,6 +114,11 @@ func (a *App) SendMessage(ctx context.Context, messagePayload *proto.MessagePayl
 		return nil, ErrGRPCClientNotConnected
 	}
 
+	a.log.Infofctx(provider.AppLog, ctx, "gRPC client SendMessage request: senderJid=%s, to=%s, type=%s", messagePayload.SenderJid, messagePayload.To, messagePayload.Type)
 	response, err := a.grpcClient.SendMessage(ctx, messagePayload)
-	return response, err
+	if err != nil {
+		return nil, err
+	}
+	a.log.Infofctx(provider.AppLog, ctx, "gRPC client SendMessage response: message_id=%s", response.Id)
+	return response, nil
 }
