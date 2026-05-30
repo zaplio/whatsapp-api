@@ -29,10 +29,26 @@ func (rs *Rest) requestLoggingMiddleware() gin.HandlerFunc {
 	}
 }
 
+func (rs *Rest) corsMiddleware() gin.HandlerFunc {
+	return func(c *gin.Context) {
+		c.Header("Access-Control-Allow-Origin", "*")
+		c.Header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+		c.Header("Access-Control-Allow-Headers", "Origin, Authorization, Content-Type")
+		c.Header("Access-Control-Allow-Credentials", "true")
+
+		if c.Request.Method == http.MethodOptions {
+			c.AbortWithStatus(http.StatusOK)
+			return
+		}
+		c.Next()
+	}
+}
+
 func (rs *Rest) CreateServer(address string) (*http.Server, error) {
 	gin.SetMode(util.Configuration.Server.Mode)
 
 	r := gin.New()
+	r.Use(rs.corsMiddleware())
 	r.Use(rs.requestLoggingMiddleware())
 	r.GET("/ping", rs.checkConnectivity)
 	r.POST(util.Configuration.Server.Path.Messages, rs.pushMessage)

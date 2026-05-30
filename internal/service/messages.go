@@ -2,11 +2,21 @@ package service
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
+	"time"
 	"whatsapp-api/internal/provider"
 	"whatsapp-api/internal/repository"
 	"whatsapp-api/model"
+	entity "whatsapp-api/model/entity"
 	proto "zaplio/shared/proto/pb"
 	"whatsapp-api/util"
+)
+
+const (
+	deviceCacheKeyPrefix = "device:%s"
+	deviceCacheTTL       = 5 * time.Minute
+	grpcCallTimeout      = 30 * time.Second
 )
 
 func strVal(s *string) string {
@@ -14,6 +24,27 @@ func strVal(s *string) string {
 		return ""
 	}
 	return *s
+}
+
+func (s *service) getDevice(ctx context.Context, accountID string) (*entity.Account, error) {
+	key := fmt.Sprintf(deviceCacheKeyPrefix, accountID)
+
+	if b, err := s.redis.Get(ctx, key).Bytes(); err == nil {
+		var cached entity.Account
+		if json.Unmarshal(b, &cached) == nil {
+			return &cached, nil
+		}
+	}
+
+	device, err := s.repo.FindByAccountID(ctx, accountID)
+	if err != nil {
+		return nil, err
+	}
+
+	if b, err := json.Marshal(device); err == nil {
+		s.redis.Set(ctx, key, b, deviceCacheTTL)
+	}
+	return device, nil
 }
 
 func (s *service) PushMessage(ctx context.Context, msg *model.MessageRequest) (*model.MessageResponse, error) {
@@ -28,7 +59,6 @@ func (s *service) PushMessage(ctx context.Context, msg *model.MessageRequest) (*
 		return nil, ErrTypeEmpty
 	}
 
-	// Validasi image
 	if msg.Image != nil {
 		if msg.Image.Url == "" {
 			return nil, ErrImageUrlEmpty
@@ -40,7 +70,6 @@ func (s *service) PushMessage(ctx context.Context, msg *model.MessageRequest) (*
 			return nil, ErrImageMimetypeEmpty
 		}
 	}
-	// Validasi video
 	if msg.Video != nil {
 		if msg.Video.Url == "" {
 			return nil, ErrVideoUrlEmpty
@@ -52,7 +81,6 @@ func (s *service) PushMessage(ctx context.Context, msg *model.MessageRequest) (*
 			return nil, ErrVideoMimetypeEmpty
 		}
 	}
-	// Validasi document
 	if msg.Document != nil {
 		if msg.Document.Url == "" {
 			return nil, ErrDocumentUrlEmpty
@@ -67,7 +95,6 @@ func (s *service) PushMessage(ctx context.Context, msg *model.MessageRequest) (*
 			return nil, ErrDocumentTitleEmpty
 		}
 	}
-	// Validasi audio
 	if msg.Audio != nil {
 		if msg.Audio.Url == "" {
 			return nil, ErrAudioUrlEmpty
@@ -75,9 +102,7 @@ func (s *service) PushMessage(ctx context.Context, msg *model.MessageRequest) (*
 		if msg.Audio.MimeType == "" {
 			return nil, ErrAudioMimetypeEmpty
 		}
-		// ptt boolean tidak perlu validasi required
 	}
-	// Validasi location
 	if msg.Location != nil {
 		if msg.Location.Latitude == 0 {
 			return nil, ErrLocationLatitudeEmpty
@@ -95,7 +120,7 @@ func (s *service) PushMessage(ctx context.Context, msg *model.MessageRequest) (*
 
 	s.logger.Infofctx(provider.AppLog, ctx, "PushMessage service: account_id=%s, to=%s, type=%s", msg.AccountID, msg.To, msg.Type)
 
-	device, err := s.repo.FindByAccountID(ctx, msg.AccountID)
+	device, err := s.getDevice(ctx, msg.AccountID)
 	if err != nil {
 		if err == repository.ErrDeviceNotFound {
 			return nil, ErrDeviceNotFound
@@ -103,7 +128,10 @@ func (s *service) PushMessage(ctx context.Context, msg *model.MessageRequest) (*
 		return nil, err
 	}
 
-	message, err := s.grpc.SendMessage(ctx, &proto.MessagePayload{
+	callCtx, cancel := context.WithTimeout(ctx, grpcCallTimeout)
+	defer cancel()
+
+	message, err := s.grpc.SendMessage(callCtx, &proto.MessagePayload{
 		SenderJid: strVal(device.SenderJID),
 		To:        util.EnsureWhatsAppJID(msg.To),
 		Type:      msg.Type,
@@ -133,8 +161,7 @@ func (s *service) GetContacts(ctx context.Context, deviceID string) (*model.Cont
 
 	s.logger.Infofctx(provider.AppLog, ctx, "GetContacts service: device_id=%s", deviceID)
 
-	// Cek device terlebih dahulu
-	device, err := s.repo.FindByAccountID(ctx, deviceID)
+	device, err := s.getDevice(ctx, deviceID)
 	if err != nil {
 		if err == repository.ErrDeviceNotFound {
 			return nil, ErrDeviceNotFound
@@ -142,7 +169,10 @@ func (s *service) GetContacts(ctx context.Context, deviceID string) (*model.Cont
 		return nil, err
 	}
 
-	contacts, err := s.grpc.GetClientContact(ctx, &proto.ClientdataRequest{
+	callCtx, cancel := context.WithTimeout(ctx, grpcCallTimeout)
+	defer cancel()
+
+	contacts, err := s.grpc.GetClientContact(callCtx, &proto.ClientdataRequest{
 		SenderJid: strVal(device.SenderJID),
 	})
 	if err != nil {
@@ -176,8 +206,7 @@ func (s *service) GetGroups(ctx context.Context, deviceID string) (*model.Groups
 
 	s.logger.Infofctx(provider.AppLog, ctx, "GetGroups service: device_id=%s", deviceID)
 
-	// Cek device terlebih dahulu
-	device, err := s.repo.FindByAccountID(ctx, deviceID)
+	device, err := s.getDevice(ctx, deviceID)
 	if err != nil {
 		if err == repository.ErrDeviceNotFound {
 			return nil, ErrDeviceNotFound
@@ -185,7 +214,10 @@ func (s *service) GetGroups(ctx context.Context, deviceID string) (*model.Groups
 		return nil, err
 	}
 
-	groups, err := s.grpc.GetClientGroup(ctx, &proto.ClientdataRequest{
+	callCtx, cancel := context.WithTimeout(ctx, grpcCallTimeout)
+	defer cancel()
+
+	groups, err := s.grpc.GetClientGroup(callCtx, &proto.ClientdataRequest{
 		SenderJid: strVal(device.SenderJID),
 	})
 	if err != nil {

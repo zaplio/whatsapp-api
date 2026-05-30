@@ -1,20 +1,172 @@
-2025-08-21 13:54:37.158 - INFO - MAIN - Application started
-2025-08-21 13:54:37.166 - INFO - MAIN - Starting gRPC client for server at localhost:50051
-2025-08-21 13:54:37.168 - INFO - MAIN - Server running at: :8001
-2025-08-21 14:01:05.374 - INFO - MAIN - Receiving signal: terminated
-2025-08-21 14:01:05.375 - INFO - MAIN - Successfully stop Application.
-2025-08-21 14:03:47.363 - INFO - MAIN - Application started
-2025-08-21 14:03:47.371 - INFO - MAIN - Starting gRPC client for server at localhost:50051
-2025-08-21 14:03:47.372 - INFO - MAIN - Server running at: :8001
-2025-08-21 14:06:28.299 - INFO - MAIN - Receiving signal: interrupt
-2025-08-21 14:06:28.301 - INFO - MAIN - Successfully stop Application.
-2025-08-21 14:06:39.181 - INFO - MAIN - Application started
-2025-08-21 14:06:39.189 - INFO - MAIN - Starting gRPC client for server at localhost:50051
-2025-08-21 14:06:39.191 - INFO - MAIN - Server running at: :8001
-2025-08-21 14:14:32.868 - INFO - MAIN - Receiving signal: interrupt
-2025-08-21 14:14:32.871 - INFO - MAIN - Successfully stop Application.
-2025-08-21 14:14:45.263 - INFO - MAIN - Application started
-2025-08-21 14:14:45.278 - INFO - MAIN - Starting gRPC client for server at localhost:50051
-2025-08-21 14:14:45.280 - INFO - MAIN - Server running at: :8001
-2025-08-21 14:16:14.164 - INFO - MAIN - Receiving signal: interrupt
-2025-08-21 14:16:14.165 - INFO - MAIN - Successfully stop Application.
+2026-05-30 07:58:29.986 - INFO - MAIN - Receiving signal: terminated
+2026-05-30 07:58:29.991 - INFO - MAIN - Successfully stop Application.
+2026-05-30 15:46:30.211 - INFO - MAIN - Application started
+2026-05-30 15:46:30.212 - INFO - MAIN - Starting gRPC client for server at localhost:50051
+2026-05-30 15:46:30.215 - INFO - MAIN - Server running at: :8001
+2026-05-30 15:46:30.216 - INFO - MAIN - gRPC client connected successfully to localhost:50051
+2026-05-30 15:46:30.216 - INFO - MAIN - gRPC connection state: IDLE
+2026-05-30 15:46:43.030 - INFO -  - HTTP GET /api/v1/contacts/cf93d43c-6c70-4739-a73a-7beee236a1b6 - client_ip=::1
+2026-05-30 15:46:43.031 - INFO -  - getContacts request: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:46:43.033 - INFO -  - GetContacts service: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:46:43.033 - INFO -  - DB query FindByAccountID: account_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:46:43.136 - INFO -  - DB query FindByAccountID success: account_id=cf93d43c-6c70-4739-a73a-7beee236a1b6, sender_jid=6289513689096:61@s.whatsapp.net
+2026-05-30 15:46:43.137 - INFO -  - gRPC client GetClientContact request: senderJid=6289513689096:61@s.whatsapp.net
+2026-05-30 15:46:43.175 - INFO - MAIN - gRPC connection state: CONNECTING
+2026-05-30 15:46:43.179 - DEBUG - MAIN - gRPC connection ready
+2026-05-30 15:46:43.257 - INFO -  - HTTP GET /api/v1/contacts/cf93d43c-6c70-4739-a73a-7beee236a1b6 - status=500
+2026-05-30 15:46:44.670 - INFO -  - HTTP GET /api/v1/contacts/cf93d43c-6c70-4739-a73a-7beee236a1b6 - client_ip=::1
+2026-05-30 15:46:44.671 - INFO -  - getContacts request: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:46:44.672 - INFO -  - GetContacts service: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:46:44.709 - INFO -  - gRPC client GetClientContact request: senderJid=6289513689096:61@s.whatsapp.net
+2026-05-30 15:46:44.766 - INFO -  - HTTP GET /api/v1/contacts/cf93d43c-6c70-4739-a73a-7beee236a1b6 - status=500
+2026-05-30 15:47:05.340 - INFO -  - HTTP GET /api/v1/groups/cf93d43c-6c70-4739-a73a-7beee236a1b6 - client_ip=::1
+2026-05-30 15:47:05.345 - INFO -  - getGroups request: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:47:05.345 - INFO -  - GetGroups service: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:47:05.346 - INFO -  - gRPC client GetClientGroup request: senderJid=6289513689096:61@s.whatsapp.net
+2026-05-30 15:47:30.167 - INFO -  - gRPC client GetClientGroup response: 5 groups
+2026-05-30 15:47:30.169 - INFO -  - HTTP GET /api/v1/groups/cf93d43c-6c70-4739-a73a-7beee236a1b6 - status=200
+2026-05-30 15:47:44.309 - INFO -  - HTTP GET /api/v1/groups/cf93d43c-6c70-4739-a73a-7beee236a1b6 - client_ip=::1
+2026-05-30 15:47:44.313 - INFO -  - getGroups request: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:47:44.314 - INFO -  - GetGroups service: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:47:44.316 - INFO -  - gRPC client GetClientGroup request: senderJid=6289513689096:61@s.whatsapp.net
+2026-05-30 15:47:44.929 - INFO -  - gRPC client GetClientGroup response: 5 groups
+2026-05-30 15:47:44.930 - INFO -  - HTTP GET /api/v1/groups/cf93d43c-6c70-4739-a73a-7beee236a1b6 - status=200
+2026-05-30 15:47:46.743 - INFO -  - HTTP GET /api/v1/groups/cf93d43c-6c70-4739-a73a-7beee236a1b6 - client_ip=::1
+2026-05-30 15:47:46.747 - INFO -  - getGroups request: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:47:46.748 - INFO -  - GetGroups service: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:47:46.750 - INFO -  - gRPC client GetClientGroup request: senderJid=6289513689096:61@s.whatsapp.net
+2026-05-30 15:47:47.340 - INFO -  - gRPC client GetClientGroup response: 5 groups
+2026-05-30 15:47:47.340 - INFO -  - HTTP GET /api/v1/groups/cf93d43c-6c70-4739-a73a-7beee236a1b6 - status=200
+2026-05-30 15:48:30.403 - INFO -  - HTTP GET /api/v1/groups/cf93d43c-6c70-4739-a73a-7beee236a1b6 - client_ip=::1
+2026-05-30 15:48:30.405 - INFO -  - getGroups request: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:48:30.406 - INFO -  - GetGroups service: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:48:30.407 - INFO -  - gRPC client GetClientGroup request: senderJid=6289513689096:61@s.whatsapp.net
+2026-05-30 15:48:31.161 - INFO -  - gRPC client GetClientGroup response: 5 groups
+2026-05-30 15:48:31.163 - INFO -  - HTTP GET /api/v1/groups/cf93d43c-6c70-4739-a73a-7beee236a1b6 - status=200
+2026-05-30 15:48:48.971 - INFO -  - HTTP GET /api/v1/groups/cf93d43c-6c70-4739-a73a-7beee236a1b6 - client_ip=::1
+2026-05-30 15:48:48.975 - INFO -  - getGroups request: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:48:48.975 - INFO -  - GetGroups service: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:48:48.977 - INFO -  - gRPC client GetClientGroup request: senderJid=6289513689096:61@s.whatsapp.net
+2026-05-30 15:48:49.767 - INFO -  - gRPC client GetClientGroup response: 5 groups
+2026-05-30 15:48:49.768 - INFO -  - HTTP GET /api/v1/groups/cf93d43c-6c70-4739-a73a-7beee236a1b6 - status=200
+2026-05-30 15:51:10.209 - INFO - MAIN - Receiving signal: interrupt
+2026-05-30 15:51:10.209 - INFO - MAIN - Successfully stop Application.
+2026-05-30 15:51:14.005 - INFO - MAIN - Application started
+2026-05-30 15:51:14.008 - INFO - MAIN - Starting gRPC client for server at localhost:50051
+2026-05-30 15:51:14.010 - INFO - MAIN - Server running at: :8001
+2026-05-30 15:51:14.010 - INFO - MAIN - gRPC client connected successfully to localhost:50051
+2026-05-30 15:51:14.011 - INFO - MAIN - gRPC connection state: IDLE
+2026-05-30 15:51:23.617 - INFO -  - HTTP GET /api/v1/groups/cf93d43c-6c70-4739-a73a-7beee236a1b6 - client_ip=::1
+2026-05-30 15:51:23.620 - INFO -  - getGroups request: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:51:23.620 - INFO -  - GetGroups service: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:51:23.622 - INFO -  - gRPC client GetClientGroup request: senderJid=6289513689096:61@s.whatsapp.net
+2026-05-30 15:51:23.701 - INFO - MAIN - gRPC connection state: CONNECTING
+2026-05-30 15:51:23.703 - DEBUG - MAIN - gRPC connection ready
+2026-05-30 15:51:24.218 - INFO -  - gRPC client GetClientGroup response: 5 groups
+2026-05-30 15:51:24.220 - INFO -  - HTTP GET /api/v1/groups/cf93d43c-6c70-4739-a73a-7beee236a1b6 - status=200
+2026-05-30 15:51:49.317 - INFO -  - HTTP GET /api/v1/contacts/cf93d43c-6c70-4739-a73a-7beee236a1b6 - client_ip=::1
+2026-05-30 15:51:49.325 - INFO -  - getContacts request: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:51:49.326 - INFO -  - GetContacts service: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:51:49.327 - INFO -  - DB query FindByAccountID: account_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:51:49.460 - INFO -  - DB query FindByAccountID success: account_id=cf93d43c-6c70-4739-a73a-7beee236a1b6, sender_jid=6289513689096:61@s.whatsapp.net
+2026-05-30 15:51:49.461 - INFO -  - gRPC client GetClientContact request: senderJid=6289513689096:61@s.whatsapp.net
+2026-05-30 15:51:49.691 - INFO -  - HTTP GET /api/v1/contacts/cf93d43c-6c70-4739-a73a-7beee236a1b6 - status=500
+2026-05-30 15:58:15.548 - INFO -  - HTTP GET /api/v1/contacts/cf93d43c-6c70-4739-a73a-7beee236a1b6 - client_ip=::1
+2026-05-30 15:58:15.549 - INFO -  - getContacts request: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:58:15.566 - INFO -  - GetContacts service: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:58:15.567 - INFO -  - DB query FindByAccountID: account_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:58:15.644 - INFO -  - DB query FindByAccountID success: account_id=cf93d43c-6c70-4739-a73a-7beee236a1b6, sender_jid=6289513689096:61@s.whatsapp.net
+2026-05-30 15:58:15.645 - INFO -  - gRPC client GetClientContact request: senderJid=6289513689096:61@s.whatsapp.net
+2026-05-30 15:58:15.971 - INFO -  - gRPC client GetClientContact response: 236 contacts
+2026-05-30 15:58:15.972 - INFO -  - HTTP GET /api/v1/contacts/cf93d43c-6c70-4739-a73a-7beee236a1b6 - status=200
+2026-05-30 15:58:41.674 - INFO -  - HTTP GET /api/v1/contacts/cf93d43c-6c70-4739-a73a-7beee236a1b6 - client_ip=::1
+2026-05-30 15:58:41.676 - INFO -  - getContacts request: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:58:41.676 - INFO -  - GetContacts service: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:58:41.677 - INFO -  - gRPC client GetClientContact request: senderJid=6289513689096:61@s.whatsapp.net
+2026-05-30 15:58:41.799 - INFO -  - gRPC client GetClientContact response: 236 contacts
+2026-05-30 15:58:41.800 - INFO -  - HTTP GET /api/v1/contacts/cf93d43c-6c70-4739-a73a-7beee236a1b6 - status=200
+2026-05-30 15:58:44.965 - INFO -  - HTTP GET /api/v1/contacts/cf93d43c-6c70-4739-a73a-7beee236a1b7 - client_ip=::1
+2026-05-30 15:58:44.967 - INFO -  - getContacts request: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b7
+2026-05-30 15:58:44.968 - INFO -  - GetContacts service: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b7
+2026-05-30 15:58:44.970 - INFO -  - DB query FindByAccountID: account_id=cf93d43c-6c70-4739-a73a-7beee236a1b7
+2026-05-30 15:58:45.054 - INFO -  - DB query FindByAccountID success: account_id=cf93d43c-6c70-4739-a73a-7beee236a1b7, sender_jid=
+2026-05-30 15:58:45.054 - INFO -  - gRPC client GetClientContact request: senderJid=
+2026-05-30 15:58:45.060 - INFO -  - HTTP GET /api/v1/contacts/cf93d43c-6c70-4739-a73a-7beee236a1b7 - status=403
+2026-05-30 15:58:53.540 - INFO -  - HTTP GET /api/v1/contacts/9acad48a-9760-4e33-9216-5f4698d9bc62 - client_ip=::1
+2026-05-30 15:58:53.545 - INFO -  - getContacts request: device_id=9acad48a-9760-4e33-9216-5f4698d9bc62
+2026-05-30 15:58:53.546 - INFO -  - GetContacts service: device_id=9acad48a-9760-4e33-9216-5f4698d9bc62
+2026-05-30 15:58:53.547 - INFO -  - DB query FindByAccountID: account_id=9acad48a-9760-4e33-9216-5f4698d9bc62
+2026-05-30 15:58:53.634 - INFO -  - DB query FindByAccountID success: account_id=9acad48a-9760-4e33-9216-5f4698d9bc62, sender_jid=
+2026-05-30 15:58:53.637 - INFO -  - gRPC client GetClientContact request: senderJid=
+2026-05-30 15:58:53.640 - INFO -  - HTTP GET /api/v1/contacts/9acad48a-9760-4e33-9216-5f4698d9bc62 - status=403
+2026-05-30 15:58:56.590 - INFO -  - HTTP GET /api/v1/contacts/cf93d43c-6c70-4739-a73a-7beee236a1b6 - client_ip=::1
+2026-05-30 15:58:56.590 - INFO -  - getContacts request: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:58:56.591 - INFO -  - GetContacts service: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:58:56.592 - INFO -  - gRPC client GetClientContact request: senderJid=6289513689096:61@s.whatsapp.net
+2026-05-30 15:58:56.708 - INFO -  - gRPC client GetClientContact response: 236 contacts
+2026-05-30 15:58:56.710 - INFO -  - HTTP GET /api/v1/contacts/cf93d43c-6c70-4739-a73a-7beee236a1b6 - status=200
+2026-05-30 15:59:29.084 - INFO -  - HTTP GET /api/v1/groups/cf93d43c-6c70-4739-a73a-7beee236a1b6 - client_ip=::1
+2026-05-30 15:59:29.085 - INFO -  - getGroups request: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:59:29.085 - INFO -  - GetGroups service: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:59:29.086 - INFO -  - gRPC client GetClientGroup request: senderJid=6289513689096:61@s.whatsapp.net
+2026-05-30 15:59:29.902 - INFO -  - gRPC client GetClientGroup response: 5 groups
+2026-05-30 15:59:29.904 - INFO -  - HTTP GET /api/v1/groups/cf93d43c-6c70-4739-a73a-7beee236a1b6 - status=200
+2026-05-30 15:59:34.186 - INFO -  - HTTP GET /api/v1/groups/cf93d43c-6c70-4739-a73a-7beee236a1b6 - client_ip=::1
+2026-05-30 15:59:34.189 - INFO -  - getGroups request: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:59:34.189 - INFO -  - GetGroups service: device_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 15:59:34.190 - INFO -  - gRPC client GetClientGroup request: senderJid=6289513689096:61@s.whatsapp.net
+2026-05-30 15:59:34.783 - INFO -  - gRPC client GetClientGroup response: 5 groups
+2026-05-30 15:59:34.783 - INFO -  - HTTP GET /api/v1/groups/cf93d43c-6c70-4739-a73a-7beee236a1b6 - status=200
+2026-05-30 16:00:02.764 - INFO -  - HTTP POST /api/v1/messages - client_ip=::1
+2026-05-30 16:00:02.768 - INFO -  - pushMessage request: account_id=cf93d43c-6c70-4739-a73a-7beee236a1b6, to=6282335685138, type=text
+2026-05-30 16:00:02.770 - INFO -  - PushMessage service: account_id=cf93d43c-6c70-4739-a73a-7beee236a1b6, to=6282335685138, type=text
+2026-05-30 16:00:02.771 - INFO -  - gRPC client SendMessage request: senderJid=6289513689096:61@s.whatsapp.net, to=6282335685138@s.whatsapp.net, type=text
+2026-05-30 16:00:07.052 - INFO -  - gRPC client SendMessage response: message_id=3EB0FD65167C680FF572F7
+2026-05-30 16:00:07.052 - INFO -  - HTTP POST /api/v1/messages - status=200
+2026-05-30 16:02:09.755 - INFO -  - HTTP POST /api/v1/messages - client_ip=::1
+2026-05-30 16:02:09.755 - INFO -  - pushMessage request: account_id=cf93d43c-6c70-4739-a73a-7beee236a1b6, to=6282335685138, type=text
+2026-05-30 16:02:09.756 - INFO -  - PushMessage service: account_id=cf93d43c-6c70-4739-a73a-7beee236a1b6, to=6282335685138, type=text
+2026-05-30 16:02:09.757 - INFO -  - gRPC client SendMessage request: senderJid=6289513689096:61@s.whatsapp.net, to=6282335685138@s.whatsapp.net, type=text
+2026-05-30 16:02:12.306 - INFO -  - gRPC client SendMessage response: message_id=3EB0B36F89AA3A4485F2D9
+2026-05-30 16:02:12.307 - INFO -  - HTTP POST /api/v1/messages - status=200
+2026-05-30 16:03:32.104 - INFO -  - HTTP POST /api/v1/messages - client_ip=::1
+2026-05-30 16:03:32.106 - INFO -  - pushMessage request: account_id=cf93d43c-6c70-4739-a73a-7beee236a1b6, to=6282335685138, type=text
+2026-05-30 16:03:32.106 - INFO -  - PushMessage service: account_id=cf93d43c-6c70-4739-a73a-7beee236a1b6, to=6282335685138, type=text
+2026-05-30 16:03:32.107 - INFO -  - DB query FindByAccountID: account_id=cf93d43c-6c70-4739-a73a-7beee236a1b6
+2026-05-30 16:03:32.196 - INFO -  - DB query FindByAccountID success: account_id=cf93d43c-6c70-4739-a73a-7beee236a1b6, sender_jid=6289513689096:61@s.whatsapp.net
+2026-05-30 16:03:32.198 - INFO -  - gRPC client SendMessage request: senderJid=6289513689096:61@s.whatsapp.net, to=6282335685138@s.whatsapp.net, type=text
+2026-05-30 16:03:34.841 - INFO -  - gRPC client SendMessage response: message_id=3EB02F7F71954511060794
+2026-05-30 16:03:34.842 - INFO -  - HTTP POST /api/v1/messages - status=200
+2026-05-30 16:11:11.133 - INFO -  - HTTP POST /api/v1/messages - client_ip=::1
+2026-05-30 16:11:11.138 - INFO -  - pushMessage request: account_id=9acad48a-9760-4e33-9216-5f4698d9bc62, to=6282335685138, type=text
+2026-05-30 16:11:11.138 - INFO -  - PushMessage service: account_id=9acad48a-9760-4e33-9216-5f4698d9bc62, to=6282335685138, type=text
+2026-05-30 16:11:11.139 - INFO -  - DB query FindByAccountID: account_id=9acad48a-9760-4e33-9216-5f4698d9bc62
+2026-05-30 16:11:11.212 - INFO -  - DB query FindByAccountID success: account_id=9acad48a-9760-4e33-9216-5f4698d9bc62, sender_jid=
+2026-05-30 16:11:11.212 - INFO -  - gRPC client SendMessage request: senderJid=, to=6282335685138@s.whatsapp.net, type=text
+2026-05-30 16:11:11.215 - INFO -  - HTTP POST /api/v1/messages - status=403
+2026-05-30 16:11:57.018 - INFO -  - HTTP POST /api/v1/messages - client_ip=::1
+2026-05-30 16:11:57.019 - INFO -  - pushMessage request: account_id=9acad48a-9760-4e33-9216-5f4698d9bc62, to=6282335685138, type=text
+2026-05-30 16:11:57.019 - INFO -  - PushMessage service: account_id=9acad48a-9760-4e33-9216-5f4698d9bc62, to=6282335685138, type=text
+2026-05-30 16:11:57.021 - INFO -  - gRPC client SendMessage request: senderJid=, to=6282335685138@s.whatsapp.net, type=text
+2026-05-30 16:11:57.023 - INFO -  - HTTP POST /api/v1/messages - status=403
+2026-05-30 16:11:57.879 - INFO -  - HTTP POST /api/v1/messages - client_ip=::1
+2026-05-30 16:11:57.880 - INFO -  - pushMessage request: account_id=9acad48a-9760-4e33-9216-5f4698d9bc62, to=6282335685138, type=text
+2026-05-30 16:11:57.881 - INFO -  - PushMessage service: account_id=9acad48a-9760-4e33-9216-5f4698d9bc62, to=6282335685138, type=text
+2026-05-30 16:11:57.881 - INFO -  - gRPC client SendMessage request: senderJid=, to=6282335685138@s.whatsapp.net, type=text
+2026-05-30 16:11:57.886 - INFO -  - HTTP POST /api/v1/messages - status=403
+2026-05-30 16:11:58.093 - INFO -  - HTTP POST /api/v1/messages - client_ip=::1
+2026-05-30 16:11:58.095 - INFO -  - pushMessage request: account_id=9acad48a-9760-4e33-9216-5f4698d9bc62, to=6282335685138, type=text
+2026-05-30 16:11:58.096 - INFO -  - PushMessage service: account_id=9acad48a-9760-4e33-9216-5f4698d9bc62, to=6282335685138, type=text
+2026-05-30 16:11:58.097 - INFO -  - gRPC client SendMessage request: senderJid=, to=6282335685138@s.whatsapp.net, type=text
+2026-05-30 16:11:58.102 - INFO -  - HTTP POST /api/v1/messages - status=403
+2026-05-30 16:11:58.529 - INFO -  - HTTP POST /api/v1/messages - client_ip=::1
+2026-05-30 16:11:58.532 - INFO -  - pushMessage request: account_id=9acad48a-9760-4e33-9216-5f4698d9bc62, to=6282335685138, type=text
+2026-05-30 16:11:58.533 - INFO -  - PushMessage service: account_id=9acad48a-9760-4e33-9216-5f4698d9bc62, to=6282335685138, type=text
+2026-05-30 16:11:58.534 - INFO -  - gRPC client SendMessage request: senderJid=, to=6282335685138@s.whatsapp.net, type=text
+2026-05-30 16:11:58.545 - INFO -  - HTTP POST /api/v1/messages - status=403
+2026-05-30 16:11:58.747 - INFO -  - HTTP POST /api/v1/messages - client_ip=::1
+2026-05-30 16:11:58.747 - INFO -  - pushMessage request: account_id=9acad48a-9760-4e33-9216-5f4698d9bc62, to=6282335685138, type=text
+2026-05-30 16:11:58.747 - INFO -  - PushMessage service: account_id=9acad48a-9760-4e33-9216-5f4698d9bc62, to=6282335685138, type=text
+2026-05-30 16:11:58.748 - INFO -  - gRPC client SendMessage request: senderJid=, to=6282335685138@s.whatsapp.net, type=text
+2026-05-30 16:11:58.750 - INFO -  - HTTP POST /api/v1/messages - status=403
+2026-05-30 16:18:25.529 - INFO - MAIN - gRPC connection state: IDLE

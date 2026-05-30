@@ -7,7 +7,6 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
-	"time"
 	"whatsapp-api/internal/handler"
 	"whatsapp-api/internal/handler/rest"
 	"whatsapp-api/internal/provider"
@@ -55,37 +54,23 @@ func Run(cfg *util.Config) {
 
 		logger.Infofctx(provider.AppLog, ctx, "gRPC client connected successfully to %s", grpcServerAddr)
 
-		// Monitor connection state
+		// Reactive gRPC connection state monitoring — no polling, wakes on state change
 		for {
-			select {
-			case <-ctx.Done():
+			state := conn.GetState()
+			switch state {
+			case connectivity.Shutdown:
+				logger.Errorfctx(provider.AppLog, ctx, false, "gRPC connection shutdown")
+				return
+			case connectivity.TransientFailure:
+				logger.Errorfctx(provider.AppLog, ctx, false, "gRPC connection in transient failure")
+			case connectivity.Ready:
+				logger.Debugfctx(provider.AppLog, ctx, "gRPC connection ready")
+			default:
+				logger.Infofctx(provider.AppLog, ctx, "gRPC connection state: %s", state)
+			}
+			if !conn.WaitForStateChange(ctx, state) {
 				logger.Infofctx(provider.AppLog, ctx, "gRPC client shutting down")
 				return
-			default:
-				// Check connection state
-				state := conn.GetState()
-
-				switch state {
-				case connectivity.Ready:
-					logger.Infofctx(provider.AppLog, ctx, "gRPC connection is ready")
-				case connectivity.Connecting:
-					logger.Infofctx(provider.AppLog, ctx, "gRPC connection is connecting...")
-				case connectivity.TransientFailure:
-					logger.Errorfctx(provider.AppLog, ctx, false, "gRPC connection in transient failure state")
-					// Wait for state change or timeout
-					if !conn.WaitForStateChange(ctx, state) {
-						logger.Errorfctx(provider.AppLog, ctx, false, "Context cancelled while waiting for state change")
-						return
-					}
-				case connectivity.Idle:
-					logger.Infofctx(provider.AppLog, ctx, "gRPC connection is idle")
-				case connectivity.Shutdown:
-					logger.Errorfctx(provider.AppLog, ctx, false, "gRPC connection is shutdown")
-					return
-				}
-
-				// Wait before next state check
-				time.Sleep(10 * time.Second)
 			}
 		}
 	}()

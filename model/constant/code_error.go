@@ -6,4 +6,5 @@ const (
 	DatabaseError   = "1003"
 	InternalError   = "1004"
 	OtherError      = "1005"
+	GrpcError       = "1006"
 )

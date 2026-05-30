@@ -1,1 +1,4 @@
 2025-08-19 08:05:07.194 - ERROR - MAIN - Failed connect to Redis: failed to connect to redis: dial tcp 127.0.0.1:6379: connectex: No connection could be made because the target machine actively refused it.
+2026-05-29 20:59:47.545 - ERROR - MAIN - gRPC connection in transient failure state
+2026-05-29 21:50:51.042 - ERROR - MAIN - gRPC connection in transient failure
+2026-05-29 21:56:34.890 - ERROR - MAIN - gRPC connection in transient failure

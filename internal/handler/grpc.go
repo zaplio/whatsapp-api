@@ -2,13 +2,28 @@ package handler
 
 import (
 	"context"
+	"time"
 	"whatsapp-api/internal/provider"
 	proto "zaplio/shared/proto/pb"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/keepalive"
 	"google.golang.org/protobuf/types/known/emptypb"
 )
+
+const grpcRetryPolicy = `{
+	"methodConfig": [{
+		"name": [{"service": "wacoreproto.WaCoreGateway"}],
+		"retryPolicy": {
+			"MaxAttempts": 3,
+			"InitialBackoff": "0.1s",
+			"MaxBackoff": "2s",
+			"BackoffMultiplier": 2.0,
+			"RetryableStatusCodes": ["UNAVAILABLE", "RESOURCE_EXHAUSTED"]
+		}
+	}]
+}`
 
 type App struct {
 	log        provider.ILogger
@@ -25,33 +40,33 @@ func NewApp(log provider.ILogger) *App {
 }
 
 func (a *App) GRPCClient(addr string) (*grpc.ClientConn, error) {
-	// Create gRPC connection with insecure credentials
-	grpcConn, err := grpc.Dial(addr,
+	grpcConn, err := grpc.NewClient(addr,
 		grpc.WithTransportCredentials(insecure.NewCredentials()),
-		grpc.WithBlock(),
+		grpc.WithKeepaliveParams(keepalive.ClientParameters{
+			Time:                10 * time.Second,
+			Timeout:             3 * time.Second,
+			PermitWithoutStream: true,
+		}),
+		grpc.WithDefaultServiceConfig(grpcRetryPolicy),
 	)
 	if err != nil {
 		return nil, err
 	}
 
-	// Store the gRPC client in the App struct
 	a.grpcClient = proto.NewWaCoreGatewayClient(grpcConn)
 	a.grpcConn = grpcConn
 
-	return grpcConn, err
+	return grpcConn, nil
 }
 
-// GetGRPCClient returns the stored gRPC client
 func (a *App) GetGRPCClient() proto.WaCoreGatewayClient {
 	return a.grpcClient
 }
 
-// GetGRPCConnection returns the stored gRPC connection
 func (a *App) GetGRPCConnection() *grpc.ClientConn {
 	return a.grpcConn
 }
 
-// CloseGRPCConnection closes the gRPC connection
 func (a *App) CloseGRPCConnection() error {
 	if a.grpcConn != nil {
 		return a.grpcConn.Close()
@@ -59,12 +74,10 @@ func (a *App) CloseGRPCConnection() error {
 	return nil
 }
 
-// IsGRPCConnected checks if gRPC client is available
 func (a *App) IsGRPCConnected() bool {
 	return a.grpcClient != nil && a.grpcConn != nil
 }
 
-// Example method to use the gRPC client - Get All Devices
 func (a *App) GetAllDevices(ctx context.Context) (*proto.DeviceListResponse, error) {
 	if !a.IsGRPCConnected() {
 		return nil, ErrGRPCClientNotConnected
@@ -79,7 +92,6 @@ func (a *App) GetAllDevices(ctx context.Context) (*proto.DeviceListResponse, err
 	return response, nil
 }
 
-// Example method to get client contacts
 func (a *App) GetClientContact(ctx context.Context, req *proto.ClientdataRequest) (*proto.ContactListResponse, error) {
 	if !a.IsGRPCConnected() {
 		return nil, ErrGRPCClientNotConnected
@@ -108,7 +120,6 @@ func (a *App) GetClientGroup(ctx context.Context, req *proto.ClientdataRequest) 
 	return response, nil
 }
 
-// Example method to send message
 func (a *App) SendMessage(ctx context.Context, messagePayload *proto.MessagePayload) (*proto.MessageResponse, error) {
 	if !a.IsGRPCConnected() {
 		return nil, ErrGRPCClientNotConnected
