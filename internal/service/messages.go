@@ -47,6 +47,18 @@ func (s *service) getDevice(ctx context.Context, accountID string) (*entity.Acco
 	return device, nil
 }
 
+// requireConnected returns ErrDeviceDisconnected when the device is not in a
+// "connected" state. Only "connected" devices can send/receive messages.
+func (s *service) requireConnected(ctx context.Context, device *entity.Account) error {
+	const connected = "connected"
+	if device.ConnectStatus != connected {
+		s.logger.Errorfctx(provider.AppLog, ctx, false,
+			"device %s is not connected (status=%s)", device.AccountID, device.ConnectStatus)
+		return ErrDeviceDisconnected
+	}
+	return nil
+}
+
 func (s *service) PushMessage(ctx context.Context, msg *model.MessageRequest) (*model.MessageResponse, error) {
 
 	if msg.AccountID == "" {
@@ -127,6 +139,9 @@ func (s *service) PushMessage(ctx context.Context, msg *model.MessageRequest) (*
 		}
 		return nil, err
 	}
+	if err := s.requireConnected(ctx, device); err != nil {
+		return nil, err
+	}
 
 	callCtx, cancel := context.WithTimeout(ctx, grpcCallTimeout)
 	defer cancel()
@@ -166,6 +181,9 @@ func (s *service) GetContacts(ctx context.Context, deviceID string) (*model.Cont
 		if err == repository.ErrDeviceNotFound {
 			return nil, ErrDeviceNotFound
 		}
+		return nil, err
+	}
+	if err := s.requireConnected(ctx, device); err != nil {
 		return nil, err
 	}
 
@@ -211,6 +229,9 @@ func (s *service) GetGroups(ctx context.Context, deviceID string) (*model.Groups
 		if err == repository.ErrDeviceNotFound {
 			return nil, ErrDeviceNotFound
 		}
+		return nil, err
+	}
+	if err := s.requireConnected(ctx, device); err != nil {
 		return nil, err
 	}
 

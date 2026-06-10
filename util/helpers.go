@@ -39,11 +39,25 @@ func ExtractPhoneNumber(jid string) string {
 	return ""
 }
 
+// NormalizeIndonesianNumber converts a phone number starting with "0" (e.g., "08xx")
+// to the Indonesian international format "62xx". If the number already starts with
+// "62" or is not an Indonesian number, it is returned unchanged.
+func NormalizeIndonesianNumber(phone string) string {
+	// Strip any leading '+' if present
+	phone = strings.TrimPrefix(phone, "+")
+	// If it starts with "0", replace the leading "0" with "62"
+	if strings.HasPrefix(phone, "0") && len(phone) > 1 {
+		return "62" + phone[1:]
+	}
+	return phone
+}
+
 // EnsureWhatsAppJID checks if the input string contains '@s.whatsapp.net'.
-// If not, it appends the suffix and returns the result.
+// If not, it normalizes the Indonesian prefix ("08xx" → "628xx") and appends
+// the suffix.
 func EnsureWhatsAppJID(jid string) string {
 	if !strings.HasSuffix(jid, "@s.whatsapp.net") {
-		return jid + "@s.whatsapp.net"
+		return NormalizeIndonesianNumber(jid) + "@s.whatsapp.net"
 	}
 	return jid
 }

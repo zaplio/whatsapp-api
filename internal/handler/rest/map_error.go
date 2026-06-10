@@ -20,6 +20,9 @@ func ErrorResponseMap(err error) (httpStatus int, errResp model.ErrorResponse) {
 		case service.ValidationError:
 			code = constant.ValidationError
 			httpStatus = http.StatusBadRequest
+		case service.DeviceDisconnectedError:
+			code = constant.DeviceDisconnected
+			httpStatus = http.StatusBadRequest
 		case service.OtherError:
 			code = constant.OtherError
 			httpStatus = http.StatusInternalServerError

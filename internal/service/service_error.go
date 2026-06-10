@@ -5,6 +5,7 @@ type ServiceErrorType int
 const (
 	ValidationError ServiceErrorType = iota
 	OtherError
+	DeviceDisconnectedError
 )
 
 type ServiceError struct {
@@ -18,6 +19,8 @@ func (e *ServiceError) Error() string {
 
 var (
 	ErrDeviceNotFound = &ServiceError{Type: OtherError, Message: "Device not found"}
+
+	ErrDeviceDisconnected = &ServiceError{Type: DeviceDisconnectedError, Message: "WhatsApp account is not connected"}
 
 	ErrAccountIDEmpty = &ServiceError{Type: ValidationError, Message: "Account ID cannot be empty"}
 	ErrToEmpty       = &ServiceError{Type: ValidationError, Message: "To cannot be empty"}
